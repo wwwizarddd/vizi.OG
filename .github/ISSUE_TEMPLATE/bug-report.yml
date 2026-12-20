@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a problem with installation, connection, audio controls or presets.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Leave out personal details, serial numbers, network names, addresses, passwords and tokens. Do not attach settings files, logs, raw responses or device labels.
+  - type: input
+    id: versions
+    attributes:
+      label: Mac and app versions
+      placeholder: Apple silicon, macOS 15, vizi.OG 1.2
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Soundbar model or offline preview
+      placeholder: SB3851-D0
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Include the last screen you reached and whether you built from source or used a test ZIP.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true

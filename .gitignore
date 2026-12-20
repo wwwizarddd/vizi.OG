@@ -1,0 +1,24 @@
+.DS_Store
+.build/
+Engine/target/
+*.app/
+*.dmg
+*.pkg
+*.zip
+
+# Local soundbar pairing, settings and legacy browser profiles
+Device.json
+Presets.json
+.vizio-control/
+config.json
+profiles/
+
+# Local environment, logs and signing material
+.env
+.env.*
+*.log
+*.p12
+*.p8
+*.key
+*.pem
+*.mobileprovision

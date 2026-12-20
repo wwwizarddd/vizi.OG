@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key><string>vizi.OG</string>
+  <key>CFBundleDisplayName</key><string>vizi.OG</string>
+  <key>CFBundleName</key><string>vizi.OG</string>
+  <key>CFBundleIdentifier</key><string>local.vizioclassic.mac</string>
+  <key>CFBundleShortVersionString</key><string>1.2</string>
+  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSLocalNetworkUsageDescription</key><string>Find your SB3851-D0 and control its sound directly over your local network.</string>
+  <key>NSBonjourServices</key><array><string>_viziocast._tcp</string></array>
+</dict>
+</plist>

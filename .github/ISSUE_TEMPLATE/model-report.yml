@@ -1,0 +1,48 @@
+name: Soundbar model report
+description: Tell us what worked on an SB3851-D0 or suggest another SmartCast soundbar.
+title: "[Model] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. **This report is public.** Type the model only. Leave out serial numbers, label photos, Wi-Fi names, addresses, passwords, tokens, logs and device files.
+
+        Only the SB3851-D0 is enabled today. You can suggest another model without installing software, pairing, or resetting anything.
+  - type: input
+    id: model
+    attributes:
+      label: Full model number
+      description: Include the suffix printed after the dash.
+      placeholder: SB3851-D0
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      description: Leave this blank if you don't already know it.
+  - type: dropdown
+    id: context
+    attributes:
+      label: Which controller did you try?
+      options:
+        - I am suggesting a model and haven't tested it
+        - vizi.OG
+        - Another SmartCast controller
+        - More than one controller
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What worked or what would you like to try?
+      description: Name the app and version if known. Distinguish finding the bar, pairing, reading settings, adjusting sound and joining Wi-Fi. Only mention tests you actually performed.
+      placeholder: I own this model and would like to reconnect it after changing routers.
+    validations:
+      required: true
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Future testing
+      options:
+        - label: I would be happy to try a read-only check when one is available. You can reply to this issue.
