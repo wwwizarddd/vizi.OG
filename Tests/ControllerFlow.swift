@@ -10,13 +10,24 @@ struct ControllerFlow {
         precondition(request["ip"] as? String == "192.0.2.1" && request["auth"] as? String == "fixture")
         let file = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("fixture.json")
         var mix = (try? JSONSerialization.jsonObject(with: Data(contentsOf: file))) as? [String: Any] ?? Mix.demo.json.mapValues(\.raw)
+        var progress = false
         switch request["op"] as? String {
         case "read": break
         case "bluetooth":
             print(#"{"ok":true}"#)
             return
         case "write":
-            let values = request["values"] as! [String: Any]
+            var values = request["values"] as! [String: Any]
+            if let target = values["volume"] as? Int {
+                let baseline = mix["volume"] as! Int
+                precondition(request["volumeFrom"] as? Int == baseline)
+                precondition(values["mute"] == nil)
+                let next = baseline + min(4, max(-4, target - baseline))
+                values["volume"] = next
+                progress = next != target
+                // Keep one request in flight long enough to accept new steps.
+                Thread.sleep(forTimeInterval: 0.10)
+            }
             precondition(request["identifier"] as? String == "fixture-id")
             if values["bass"] as? Int == -9 {
                 print(#"{"ok":false,"code":"device","error":"Simulated write failure."}"#)
@@ -30,7 +41,7 @@ struct ControllerFlow {
             try JSONSerialization.data(withJSONObject: mix).write(to: file)
         default: preconditionFailure("Unexpected fixture request")
         }
-        let result: [String:Any] = ["ok": true, "identifier":"fixture-id", "values":mix, "inputs":["Optical","HDMI"]]
+        let result: [String:Any] = ["ok": true, "volumeProgress":progress, "identifier":"fixture-id", "values":mix, "inputs":["Optical","HDMI"]]
         FileHandle.standardOutput.write(try JSONSerialization.data(withJSONObject: result))
     }
 
@@ -83,6 +94,22 @@ struct ControllerFlow {
         controller.approveVolume(28)
         try await finish()
         precondition(controller.number(.volume) == 28)
+        controller.change(.volume, to: .number(16))
+        try await finish()
+        controller.step(.volume, 1)
+        try await Task.sleep(for: .milliseconds(215))
+        for _ in 0..<5 { controller.step(.volume, 1) }
+        precondition(controller.number(.volume) == 22)
+        try await finish()
+        await controller.refresh(force: true)
+        precondition(controller.number(.volume) == 22 && controller.issue == nil)
+        controller.step(.volume, -1)
+        controller.toggle(.mute)
+        try await finish()
+        precondition(controller.enabled(.mute) && controller.number(.volume) == 22)
+        controller.toggle(.mute)
+        try await finish()
+        print("Delayed volume, multi-batch approval, newer targets and mute passed (offline)")
         controller.apply(Preset.builtIns[3])
         try await finish()
         precondition(controller.number(.center) == 0 && controller.text(.eq) == "Music")

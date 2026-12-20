@@ -1,0 +1,21 @@
+.DS_Store
+.build/
+DerivedData/
+Engine/target/
+xcuserdata/
+*.xcuserstate
+*.mobileprovision
+*.p12
+*.p8
+*.key
+*.pem
+*.xcarchive
+*.ipa
+*.zip
+*.log
+.env*
+Device.json
+Presets.json
+
+# Private Xcode signing settings
+/vizi.OG Local.xcodeproj/

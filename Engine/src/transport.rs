@@ -97,6 +97,8 @@ impl Transport {
             .with_custom_certificate_verifier(pin.clone())
             .with_no_client_auth();
         let http = Client::builder()
+            // Never automatically replay a non-idempotent remote key batch.
+            .retry(reqwest::retry::never())
             .no_proxy()
             .redirect(reqwest::redirect::Policy::none())
             .https_only(true)

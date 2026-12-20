@@ -9,8 +9,8 @@ body:
   - type: input
     id: versions
     attributes:
-      label: Mac and app versions
-      placeholder: Apple silicon, macOS 15, vizi.OG 1.2
+      label: Platform, system and app versions
+      placeholder: Mac with macOS 15 and vizi.OG 1.2.1, or iPhone with iOS 26 and build 2
     validations:
       required: true
   - type: input

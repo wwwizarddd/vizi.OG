@@ -51,8 +51,18 @@ final class Controller: ObservableObject {
     @Published private var preferred: String?
     private var lastPersonal: String?
     private var volumeApproved = 30
+    // Keep confirmed hardware state separate from the immediately visible
+    // target. Only an authenticated snapshot advances this baseline.
+    private var confirmedVolume: Int?
+    private var collectUntil: ContinuousClock.Instant?
+    private var volumeExpires: ContinuousClock.Instant?
 
-    init(library: Library = Library(), demo: Bool = false) {
+    typealias CommandSender = @MainActor (String, Device, [String: Any]) async throws -> [String: Any]
+    private let send: CommandSender
+
+    init(library: Library = Library(), demo: Bool = false,
+         send: @escaping CommandSender = { try await Engine.call($0, $1, extra: $2) }) {
+        self.send = send
         self.library = library
         do { device = try library.loadDevice() }
         catch { issue = "Couldn’t read the saved device. Open Connection to pair again." }
@@ -138,6 +148,7 @@ final class Controller: ObservableObject {
         }
         if device != verified { device = verified }
         if inputs != snapshot.inputs { inputs = snapshot.inputs }
+        if case let .number(level) = snapshot.mix[.volume] { confirmedVolume = level }
         let current = snapshot.mix.merging(pending) { _, new in new }
         if mix != current { mix = current }
         unreachable = false
@@ -153,7 +164,7 @@ final class Controller: ObservableObject {
         let generation = epoch
         defer { checking = false }
         do {
-            let snapshot = try await Snapshot(Engine.call("read", target))
+            let snapshot = try await Snapshot(send("read", target, [:]))
             guard epoch == generation, !connectionOpen else { return }
             try adopt(snapshot, device: target)
             issue = nil
@@ -172,7 +183,7 @@ final class Controller: ObservableObject {
                 var candidate = target
                 candidate.ip = ip
                 // The engine verifies the saved identity before sending AUTH.
-                if let found = try? await Snapshot(Engine.call("read", candidate)), found.identifier == target.identifier {
+                if let found = try? await Snapshot(send("read", candidate, [:])), found.identifier == target.identifier {
                     guard epoch == generation, !connectionOpen else { return }
                     do { try adopt(found, device: candidate); issue = nil; show("Found your soundbar at " + ip) }
                     catch { issue = error.localizedDescription }
@@ -185,7 +196,7 @@ final class Controller: ObservableObject {
     func connect(_ new: Device) async throws {
         guard !writing, new.auth != nil else { throw DeviceError("Finish pairing before connecting.") }
         epoch += 1
-        let snapshot = try await Snapshot(Engine.call("read", new))
+        let snapshot = try await Snapshot(send("read", new, [:]))
         try adopt(snapshot, device: new)
         issue = nil
         preview.cancel()
@@ -219,23 +230,27 @@ final class Controller: ObservableObject {
         Task { await refresh(force: true) }
     }
 
-    func change(_ key: Setting, to value: AudioValue) {
+    func change(_ key: Setting, to value: AudioValue, stepping: Bool = false) {
         guard key.accepts(value), ready else { return }
         if key == .input, case .text(let input) = value, !inputs.contains(input) { return }
+        if key == .volume && enabled(.mute) && !isDemo {
+            show("Unmute the bar to change the volume.")
+            return
+        }
         if key == .volume, case .number(let n) = value,
            (n > max(volumeApproved, number(.volume)) || n > number(.volume) + 5), !isDemo {
             confirmVolume = n
             return
         }
-        enqueue([key:value])
+        enqueue([key:value], stepping: stepping)
     }
     func approveVolume(_ n: Int) {
-        guard Setting.volume.range.contains(n) else { return }
+        guard ready, Setting.volume.range.contains(n) else { return }
         volumeApproved = max(30, n)
         enqueue([.volume:.number(n)])
     }
     func step(_ key: Setting, _ amount: Int) {
-        change(key, to: .number(number(key) + amount))
+        change(key, to: .number(number(key) + amount), stepping: true)
     }
     func toggle(_ key: Setting) {
         change(key, to: .text(enabled(key) ? "Off" : "On"))
@@ -263,9 +278,13 @@ final class Controller: ObservableObject {
         enqueue(changes, record: false)
     }
 
-    private func enqueue(_ values: Mix, record: Bool = true) {
+    private func enqueue(_ values: Mix, record: Bool = true, stepping: Bool = false) {
         guard ready else { return }
-        let valid = values.filter { $0.key.accepts($0.value) }
+        var valid = values.filter { $0.key.accepts($0.value) }
+        if valid[.volume] != nil && enabled(.mute) && !isDemo {
+            valid[.volume] = nil
+            show("Unmute the bar to change the volume.")
+        }
         guard valid.contains(where: { mix[$0.key] != $0.value }) else { return }
         // An EQ change may reset trims. Let the engine check *every* field in
         // a recalled mix after applying its modes, including unchanged trims.
@@ -281,6 +300,18 @@ final class Controller: ObservableObject {
         epoch += 1
         mix.merge(changes) { _, new in new }
         guard !isDemo else { return }
+        if changes[.mute] != nil {
+            // Stop an unfinished volume move. Some bars treat Volume Up as
+            // unmute, so never combine these commands in one packet.
+            pending[.volume] = nil
+            collectUntil = nil
+            volumeExpires = nil
+            if let confirmedVolume { mix[.volume] = .number(confirmedVolume) }
+        }
+        if changes[.volume] != nil {
+            collectUntil = stepping ? .now + .milliseconds(160) : nil
+            volumeExpires = .now + .seconds(10)
+        }
         pending.merge(changes) { _, new in new }
         if !writing {
             writing = true
@@ -288,32 +319,84 @@ final class Controller: ObservableObject {
         }
     }
 
-    // One writer at a time. Keep more recent adjustments visible during device readback.
+    // Collect a short burst of taps into one target. Bound the wait so
+    // sustained tapping still produces feedback and mute is never starved.
+    private func collectVolumeSteps() async {
+        let limit = ContinuousClock.now + .milliseconds(400)
+        while pending.count == 1, pending[.volume] != nil, let until = collectUntil,
+              until > .now, limit > .now {
+            do { try await Task.sleep(until: min(limit, until), clock: .continuous) }
+            catch { break }
+        }
+    }
+
     private func flush() async {
         defer { writing = false }
         guard let target = device else { pending = [:]; return }
-        do {
-            while !pending.isEmpty {
-                let changes = pending
-                pending = [:]
-                let response = try await Engine.call("write", target, extra: ["values": changes.json.mapValues(\.raw)])
+        while !pending.isEmpty {
+            await collectVolumeSteps()
+            if let expiry = volumeExpires, .now >= expiry, pending.removeValue(forKey: .volume) != nil {
+                if let confirmedVolume { mix[.volume] = .number(confirmedVolume) }
+                show("Volume change timed out. Check the level and try again.")
+            }
+            guard !pending.isEmpty else { return }
+            var changes = pending
+            pending = [:]
+            if changes[.mute] != nil, let volume = changes.removeValue(forKey: .volume) {
+                pending[.volume] = volume // unmute must be confirmed first
+            }
+            if changes[.volume] != nil { collectUntil = nil }
+            let start = confirmedVolume
+            var payload: [String: Any] = ["values": changes.json.mapValues(\.raw)]
+            if changes[.volume] != nil, let start { payload["volumeFrom"] = start }
+            do {
+                let response = try await send("write", target, payload)
                 let snapshot = try Snapshot(response)
+                // Advance only on verified movement. A newer tap supersedes
+                // this target. A stuck/partial response never repeats keys.
+                if response["volumeProgress"] as? Bool == true,
+                   case let .number(goal) = changes[.volume], let start,
+                   case let .number(actual) = snapshot.mix[.volume],
+                   abs(goal - start) > 4, actual == start + (goal > start ? 4 : -4),
+                   snapshot.mix[.mute] == .text("Off"), pending[.volume] == nil,
+                   pending[.mute] == nil, pending[.input] == nil, volumeExpires != nil {
+                    pending[.volume] = .number(goal)
+                }
                 try adopt(snapshot, device: target)
                 let missed = changes.filter { snapshot.mix[$0.key] != $0.value && pending[$0.key] == nil }
-                if !missed.isEmpty {
+                if missed[.volume] != nil && pending[.mute] == nil {
+                    show("The bar reported volume \(number(.volume)). Check the level before adjusting again.")
+                } else if !missed.isEmpty && missed[.volume] == nil {
                     show("The bar didn’t accept " + missed.keys.map(\.label).sorted().joined(separator: ", ") + ".")
                 }
-            }
-        } catch {
-            pending = [:]
-            history.removeAll()
-            unreachable = (error as? DeviceError)?.code == "offline"
-            preview.cancel()
-            isOnline = false
-            issue = error.localizedDescription
-            if let actual = try? await Snapshot(Engine.call("read", target)) {
-                try? adopt(actual, device: target)
-                show(error.localizedDescription)
+            } catch {
+                let failure = error
+                let code = (failure as? DeviceError)?.code
+                // Never replay a failed command. A separate, more recent
+                // volume target can proceed after a verified fresh read.
+                let newerVolume = code == "device" && changes[.volume] != nil ? pending[.volume] : nil
+                let queuedMute = pending[.mute] == .text("On")
+                pending.removeAll()
+                history.removeAll()
+                preview.cancel()
+                do {
+                    let actual = try await Snapshot(send("read", target, [:]))
+                    if queuedMute && pending[.mute] == nil {
+                        pending[.mute] = .text("On")
+                    } else if let newerVolume, pending[.volume] == nil, pending[.mute] == nil,
+                              actual.mix[.mute] == .text("Off"), actual.mix[.volume] != newerVolume {
+                        pending[.volume] = newerVolume
+                    }
+                    try adopt(actual, device: target)
+                    issue = nil
+                    if newerVolume == nil { show(failure.localizedDescription) }
+                } catch {
+                    pending.removeAll()
+                    unreachable = (error as? DeviceError)?.code == "offline"
+                    isOnline = false
+                    issue = error.localizedDescription
+                    return
+                }
             }
         }
     }
@@ -324,7 +407,7 @@ final class Controller: ObservableObject {
         epoch += 1
         Task {
             do {
-                _ = try await Engine.call("bluetooth", target)
+                _ = try await send("bluetooth", target, [:])
                 show("Choose the soundbar in your device’s Bluetooth settings.")
             } catch { show(error.localizedDescription) }
             if pending.isEmpty { writing = false } else { await flush() }

@@ -90,7 +90,7 @@ struct MainView: View {
         .alert("Raise volume to \(model.confirmVolume ?? 0)?", isPresented: .presenting($model.confirmVolume), presenting: model.confirmVolume) { volume in
             Button("Raise volume") { model.approveVolume(volume) }
             Button("Cancel", role: .cancel) {}
-        } message: { _ in Text("The current level is \(model.number(.volume)). This could be loud. You can lower it with ⌘↓.") }
+        } message: { _ in Text("The current level is \(model.number(.volume)) out of \(Setting.volume.range.upperBound). This could be loud. You can lower it with ⌘↓.") }
         .alert("Use the saved volume?", isPresented: .presenting($model.confirmPreset), presenting: model.confirmPreset) { preset in
             Button("Keep current volume") { model.apply(preset, includingVolume: false) }
             Button("Use volume " + (preset.volumeLabel ?? "")) { model.apply(preset, includingVolume: true) }

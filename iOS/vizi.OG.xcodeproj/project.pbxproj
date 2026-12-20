@@ -1,0 +1,613 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		014F74ED2709A3A6ADF597A0 /* About.swift in Sources */ = {isa = PBXBuildFile; fileRef = D62887A636226767F91D70F6 /* About.swift */; };
+		12D6A5CDB0AEF4A39A47EBA7 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F167B9CCD0A8053023C42FAC /* Engine.swift */; };
+		14D11DC468304A0863FF3F63 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C439F47B58F299518C15CA /* Theme.swift */; };
+		1C9228F38BF72EC8B8C89BA3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4D4249A711630AD1EFA4F193 /* Assets.xcassets */; };
+		23D2DABC315DDABEF890B44A /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630C5B0F6E8FE9AE5CDD0EB6 /* Library.swift */; };
+		4A6303749A8B577C55C17481 /* ControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EDF0290B3A807E57A69923 /* ControllerTests.swift */; };
+		55CD7F8533EA2E82F1AAA55A /* RemoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952D598077D58890EA784BA4 /* RemoteTests.swift */; };
+		5ABC7B4264AAD07289220DA7 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DD395CF69D8A5EDBCEC072E /* Audio.swift */; };
+		76ED5B12826C7D6443BF491C /* Controller.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFB80BCBF799A83176E46D76 /* Controller.swift */; };
+		89FE20A53AE9E5FD30812798 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23E31F5D57F9F1893D79814B /* LibraryView.swift */; };
+		8E8350FA7F9B2DD4716BDEC7 /* Connection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DB88AAC53B508CF75BBDCDB /* Connection.swift */; };
+		A64C83BAA66E782B71306D4B /* Notices.txt in Resources */ = {isa = PBXBuildFile; fileRef = 99B0E14841FEE3B5CCD5B6E0 /* Notices.txt */; };
+		B606F527D5AFA5F36D7E21FD /* Room.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509249C397C2A9AE2FCF9BF2 /* Room.swift */; };
+		BBFBCBE3E89D2EE3793F7AFA /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C3E4E9272DD549AA741448 /* App.swift */; };
+		C6D1EBBF63E9B82E07C3B999 /* Levels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7969A04BC48C1F248E51F84 /* Levels.swift */; };
+		EA98A5518A8520E6538234A3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EDB0CBA8D1549556C715E821 /* PrivacyInfo.xcprivacy */; };
+		EAE9A518E930A27BD36C4156 /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E0DD5225277D1D241654E9B /* Remote.swift */; };
+		ED7E97494F7077FD4C55B715 /* Discovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93549808ACD7AD7C7078A10C /* Discovery.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0F47F028EDEB9351C2CB7F31 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA5351CCCBF4C84F00B9EFDF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A21437CEBE05DAC21CB100A7;
+			remoteInfo = ViziOG;
+		};
+		16A171AC8D9546DB200C79D5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA5351CCCBF4C84F00B9EFDF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A21437CEBE05DAC21CB100A7;
+			remoteInfo = ViziOG;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1DB88AAC53B508CF75BBDCDB /* Connection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Connection.swift; sourceTree = "<group>"; };
+		23E31F5D57F9F1893D79814B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		30C3E4E9272DD549AA741448 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		4D4249A711630AD1EFA4F193 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4DD395CF69D8A5EDBCEC072E /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+		4E0DD5225277D1D241654E9B /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
+		509249C397C2A9AE2FCF9BF2 /* Room.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Room.swift; sourceTree = "<group>"; };
+		5DE21E21647437198062AE8A /* ViziOGUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ViziOGUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		630C5B0F6E8FE9AE5CDD0EB6 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		79EDF0290B3A807E57A69923 /* ControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerTests.swift; sourceTree = "<group>"; };
+		93145C9D8A785086FF1EEE3D /* ViziOG.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ViziOG.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		93549808ACD7AD7C7078A10C /* Discovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discovery.swift; sourceTree = "<group>"; };
+		952D598077D58890EA784BA4 /* RemoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTests.swift; sourceTree = "<group>"; };
+		99B0E14841FEE3B5CCD5B6E0 /* Notices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Notices.txt; sourceTree = "<group>"; };
+		D62887A636226767F91D70F6 /* About.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = About.swift; sourceTree = "<group>"; };
+		D7969A04BC48C1F248E51F84 /* Levels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Levels.swift; sourceTree = "<group>"; };
+		D9C439F47B58F299518C15CA /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		DFB80BCBF799A83176E46D76 /* Controller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller.swift; sourceTree = "<group>"; };
+		EDB0CBA8D1549556C715E821 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F167B9CCD0A8053023C42FAC /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		F3B85AC86AB2B1E95B4680A8 /* ViziOGTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ViziOGTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1F9550F689894A44E4F7D277 = {
+			isa = PBXGroup;
+			children = (
+				578D5A7D5A159094DB7C0026 /* App */,
+				6F7C795140089C65B7AC293F /* UI */,
+				DEA90FAEA5325B5B117C599F /* Unit */,
+				EC55C7B6D5B2C2C18396AC7D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		578D5A7D5A159094DB7C0026 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D62887A636226767F91D70F6 /* About.swift */,
+				30C3E4E9272DD549AA741448 /* App.swift */,
+				4D4249A711630AD1EFA4F193 /* Assets.xcassets */,
+				4DD395CF69D8A5EDBCEC072E /* Audio.swift */,
+				1DB88AAC53B508CF75BBDCDB /* Connection.swift */,
+				DFB80BCBF799A83176E46D76 /* Controller.swift */,
+				93549808ACD7AD7C7078A10C /* Discovery.swift */,
+				F167B9CCD0A8053023C42FAC /* Engine.swift */,
+				D7969A04BC48C1F248E51F84 /* Levels.swift */,
+				630C5B0F6E8FE9AE5CDD0EB6 /* Library.swift */,
+				23E31F5D57F9F1893D79814B /* LibraryView.swift */,
+				99B0E14841FEE3B5CCD5B6E0 /* Notices.txt */,
+				EDB0CBA8D1549556C715E821 /* PrivacyInfo.xcprivacy */,
+				4E0DD5225277D1D241654E9B /* Remote.swift */,
+				509249C397C2A9AE2FCF9BF2 /* Room.swift */,
+				D9C439F47B58F299518C15CA /* Theme.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6F7C795140089C65B7AC293F /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				952D598077D58890EA784BA4 /* RemoteTests.swift */,
+			);
+			name = UI;
+			path = Tests/UI;
+			sourceTree = "<group>";
+		};
+		DEA90FAEA5325B5B117C599F /* Unit */ = {
+			isa = PBXGroup;
+			children = (
+				79EDF0290B3A807E57A69923 /* ControllerTests.swift */,
+			);
+			name = Unit;
+			path = Tests/Unit;
+			sourceTree = "<group>";
+		};
+		EC55C7B6D5B2C2C18396AC7D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				93145C9D8A785086FF1EEE3D /* ViziOG.app */,
+				F3B85AC86AB2B1E95B4680A8 /* ViziOGTests.xctest */,
+				5DE21E21647437198062AE8A /* ViziOGUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0F64F0A1AB76E43EEE607CB9 /* ViziOGUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B83744A492D6712ED8E13CF /* Build configuration list for PBXNativeTarget "ViziOGUITests" */;
+			buildPhases = (
+				7937A8D89C67E9AB295B0E48 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8BE615C1EF8DD78B45CA147D /* PBXTargetDependency */,
+			);
+			name = ViziOGUITests;
+			packageProductDependencies = (
+			);
+			productName = ViziOGUITests;
+			productReference = 5DE21E21647437198062AE8A /* ViziOGUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		358F5C76DE3F6DF2264EC4FB /* ViziOGTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7897A8FD8089A123C71951DD /* Build configuration list for PBXNativeTarget "ViziOGTests" */;
+			buildPhases = (
+				BEFEFFF3453E0656DE669AD1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				98CB318CB5A05B1C182BF85F /* PBXTargetDependency */,
+			);
+			name = ViziOGTests;
+			packageProductDependencies = (
+			);
+			productName = ViziOGTests;
+			productReference = F3B85AC86AB2B1E95B4680A8 /* ViziOGTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A21437CEBE05DAC21CB100A7 /* ViziOG */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6189040BF14826CE5374C41E /* Build configuration list for PBXNativeTarget "ViziOG" */;
+			buildPhases = (
+				CB06C42939B4EB0C429C35E4 /* Build the SmartCast engine */,
+				8491DCB4D2E25763C4FB1812 /* Sources */,
+				31EF181EFC5A194DAF3B24FF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ViziOG;
+			packageProductDependencies = (
+			);
+			productName = ViziOG;
+			productReference = 93145C9D8A785086FF1EEE3D /* ViziOG.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA5351CCCBF4C84F00B9EFDF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0F64F0A1AB76E43EEE607CB9 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = A21437CEBE05DAC21CB100A7;
+					};
+					358F5C76DE3F6DF2264EC4FB = {
+						ProvisioningStyle = Automatic;
+					};
+					A21437CEBE05DAC21CB100A7 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5F475B88ACA8190396890BEE /* Build configuration list for PBXProject "vizi.OG" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1F9550F689894A44E4F7D277;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EC55C7B6D5B2C2C18396AC7D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A21437CEBE05DAC21CB100A7 /* ViziOG */,
+				358F5C76DE3F6DF2264EC4FB /* ViziOGTests */,
+				0F64F0A1AB76E43EEE607CB9 /* ViziOGUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		31EF181EFC5A194DAF3B24FF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C9228F38BF72EC8B8C89BA3 /* Assets.xcassets in Resources */,
+				A64C83BAA66E782B71306D4B /* Notices.txt in Resources */,
+				EA98A5518A8520E6538234A3 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		CB06C42939B4EB0C429C35E4 /* Build the SmartCast engine */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build the SmartCast engine";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/libsmartcast.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/bash \"$SRCROOT/Tools/build-engine.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7937A8D89C67E9AB295B0E48 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55CD7F8533EA2E82F1AAA55A /* RemoteTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8491DCB4D2E25763C4FB1812 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				014F74ED2709A3A6ADF597A0 /* About.swift in Sources */,
+				BBFBCBE3E89D2EE3793F7AFA /* App.swift in Sources */,
+				5ABC7B4264AAD07289220DA7 /* Audio.swift in Sources */,
+				8E8350FA7F9B2DD4716BDEC7 /* Connection.swift in Sources */,
+				76ED5B12826C7D6443BF491C /* Controller.swift in Sources */,
+				ED7E97494F7077FD4C55B715 /* Discovery.swift in Sources */,
+				12D6A5CDB0AEF4A39A47EBA7 /* Engine.swift in Sources */,
+				C6D1EBBF63E9B82E07C3B999 /* Levels.swift in Sources */,
+				23D2DABC315DDABEF890B44A /* Library.swift in Sources */,
+				89FE20A53AE9E5FD30812798 /* LibraryView.swift in Sources */,
+				EAE9A518E930A27BD36C4156 /* Remote.swift in Sources */,
+				B606F527D5AFA5F36D7E21FD /* Room.swift in Sources */,
+				14D11DC468304A0863FF3F63 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BEFEFFF3453E0656DE669AD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A6303749A8B577C55C17481 /* ControllerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8BE615C1EF8DD78B45CA147D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A21437CEBE05DAC21CB100A7 /* ViziOG */;
+			targetProxy = 0F47F028EDEB9351C2CB7F31 /* PBXContainerItemProxy */;
+		};
+		98CB318CB5A05B1C182BF85F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A21437CEBE05DAC21CB100A7 /* ViziOG */;
+			targetProxy = 16A171AC8D9546DB200C79D5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		01C48414165FECEE015A1043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwwizarddd.viziog.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/vizi.OG.app/vizi.OG";
+			};
+			name = Release;
+		};
+		45782AF73360499EF34B1CD5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited) \"$(BUILT_PRODUCTS_DIR)\"";
+				OTHER_LDFLAGS = "$(inherited) -lsmartcast -framework Security -framework SystemConfiguration -liconv";
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwwizarddd.viziog;
+				PRODUCT_MODULE_NAME = ViziOG;
+				PRODUCT_NAME = vizi.OG;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Tools/Bridge.h;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6F8E560B4A76FC4C448FE9A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited) \"$(BUILT_PRODUCTS_DIR)\"";
+				OTHER_LDFLAGS = "$(inherited) -lsmartcast -framework Security -framework SystemConfiguration -liconv";
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwwizarddd.viziog;
+				PRODUCT_MODULE_NAME = ViziOG;
+				PRODUCT_NAME = vizi.OG;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Tools/Bridge.h;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		945EE3CCB2DB9251858A6AE8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwwizarddd.viziog.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/vizi.OG.app/vizi.OG";
+			};
+			name = Debug;
+		};
+		A745B5CCF14F90C59EC65F18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A96C5BD002395B1D083A873F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		ADE10BA30FED76FAD813F6A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwwizarddd.viziog.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ViziOG;
+			};
+			name = Debug;
+		};
+		FEA68EBCCC08C1C3F79B8539 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wwwizarddd.viziog.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ViziOG;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1B83744A492D6712ED8E13CF /* Build configuration list for PBXNativeTarget "ViziOGUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADE10BA30FED76FAD813F6A5 /* Debug */,
+				FEA68EBCCC08C1C3F79B8539 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5F475B88ACA8190396890BEE /* Build configuration list for PBXProject "vizi.OG" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A745B5CCF14F90C59EC65F18 /* Debug */,
+				A96C5BD002395B1D083A873F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6189040BF14826CE5374C41E /* Build configuration list for PBXNativeTarget "ViziOG" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45782AF73360499EF34B1CD5 /* Debug */,
+				6F8E560B4A76FC4C448FE9A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7897A8FD8089A123C71951DD /* Build configuration list for PBXNativeTarget "ViziOGTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				945EE3CCB2DB9251858A6AE8 /* Debug */,
+				01C48414165FECEE015A1043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA5351CCCBF4C84F00B9EFDF /* Project object */;
+}

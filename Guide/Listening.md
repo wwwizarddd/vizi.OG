@@ -32,7 +32,9 @@ Click ⓘ beside a mode or AV delay for tips, or the question mark beside **Soun
 
 ## Volume and input
 
-Use **−** or **+** below the room to change volume one step at a time. Click the speaker icon to mute or unmute. The slider uses a 0–100 scale. The bar’s physical maximum is unverified. Check the requested level before confirming a large increase.
+Use **−** or **+** below the room to change volume one step at a time. Click the speaker icon to mute or unmute. Both apps use a working scale of 0–31. Unmute before changing volume. Check the target before confirming a large increase.
+
+Fast taps change the target immediately. The app sends up to four volume button presses at a time, then checks the level before continuing. If the bar reports a different level, check the room before trying again. The [hardware reports behind this approach](https://github.com/raman325/vizaio/blob/main/docs/protocol-notes.md#33-soundbar-ignores-the-menu_native-volume-write) cover related models. The physical maximum on the SB3851-D0 remains unverified.
 
 Click the current input to switch sources. The menu lists available inputs from the bar, which can include AUX, Digital, Optical, HDMI, HDMI-ARC, Bluetooth, USB and CAST. To connect a new player, choose **Pair Bluetooth device…**, confirm **Start pairing**, then select the bar in the player’s Bluetooth settings. Pairing can interrupt playback.
 

@@ -1,0 +1,81 @@
+name: vizi.OG
+options:
+  minimumXcodeGenVersion: 2.42.0
+  deploymentTarget:
+    iOS: '17.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    IPHONEOS_DEPLOYMENT_TARGET: '17.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    MARKETING_VERSION: '1.0'
+    CURRENT_PROJECT_VERSION: '2'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_LANGUAGE: en
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  ViziOG:
+    platform: iOS
+    type: application
+    sources:
+      - path: App
+        excludes: [Info.plist]
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: '1'
+        PRODUCT_NAME: vizi.OG
+        PRODUCT_MODULE_NAME: ViziOG
+        PRODUCT_BUNDLE_IDENTIFIER: com.wwwizarddd.viziog
+        SWIFT_OBJC_BRIDGING_HEADER: Tools/Bridge.h
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LIBRARY_SEARCH_PATHS: $(inherited) "$(BUILT_PRODUCTS_DIR)"
+        OTHER_LDFLAGS: $(inherited) -lsmartcast -framework Security -framework SystemConfiguration -liconv
+        ENABLE_PREVIEWS: YES
+    preBuildScripts:
+      - name: Build the SmartCast engine
+        script: |
+          /bin/bash "$SRCROOT/Tools/build-engine.sh"
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(BUILT_PRODUCTS_DIR)/libsmartcast.a
+  ViziOGTests:
+    platform: iOS
+    type: bundle.unit-test
+    sources: [Tests/Unit]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.wwwizarddd.viziog.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/vizi.OG.app/vizi.OG
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: ViziOG
+  ViziOGUITests:
+    platform: iOS
+    type: bundle.ui-testing
+    sources: [Tests/UI]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.wwwizarddd.viziog.uitests
+        TEST_TARGET_NAME: ViziOG
+    dependencies:
+      - target: ViziOG
+schemes:
+  vizi.OG:
+    build:
+      targets:
+        ViziOG: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ViziOGTests
+        - ViziOGUITests
+    archive:
+      config: Release

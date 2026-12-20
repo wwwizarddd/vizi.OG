@@ -72,12 +72,22 @@ struct Command {
 enum Operation {
     Probe,
     Read,
-    Write { values: Map<String, Value> },
+    Write {
+        values: Map<String, Value>,
+        #[serde(rename = "volumeFrom")]
+        volume_from: Option<i64>,
+    },
     Bluetooth,
     PairStart,
-    PairConfirm { token: i64, challenge: i64 },
+    PairConfirm {
+        token: i64,
+        challenge: i64,
+    },
     Scan,
-    Join { ssid: String, password: String },
+    Join {
+        ssid: String,
+        password: String,
+    },
 }
 
 fn item<'a>(menu: &'a Value, key: &str) -> Result<&'a Value> {
@@ -208,7 +218,7 @@ async fn run(cmd: Command) -> Result<Value> {
         _ => token(cmd.auth.as_deref())?,
     };
     match &cmd.operation {
-        Write { values } => controls::validate(values)?,
+        Write { values, .. } => controls::validate(values)?,
         Join { ssid, password } => wifi::validate(ssid, password)?,
         _ => (),
     }
@@ -218,7 +228,10 @@ async fn run(cmd: Command) -> Result<Value> {
     let mut reply = match cmd.operation {
         Probe => json!({}),
         Read => client.read(auth).await?,
-        Write { values } => client.write(values, auth).await?,
+        Write {
+            values,
+            volume_from,
+        } => client.write(values, auth, volume_from).await?,
         Bluetooth => {
             client.action("audio", "bluetooth_pair", auth).await?;
             json!({})
@@ -277,6 +290,30 @@ mod tests {
         for ip in ["169.254.1.9", "172.16.0.3", "10.0.0.1", "192.168.0.1"] {
             assert!(local_address(ip).is_some());
         }
+    }
+
+    #[test]
+    fn parses_optional_volume_baseline() {
+        let data = br#"{"op":"write","ip":"10.0.0.1","values":{"volume":19},"volumeFrom":16}"#;
+        let cmd = command(data.as_slice()).unwrap();
+        assert!(matches!(
+            cmd.operation,
+            Operation::Write {
+                volume_from: Some(16),
+                ..
+            }
+        ));
+        let data = br#"{"op":"write","ip":"10.0.0.1","values":{"volume":19}}"#;
+        let cmd = command(data.as_slice()).unwrap();
+        assert!(matches!(
+            cmd.operation,
+            Operation::Write {
+                volume_from: None,
+                ..
+            }
+        ));
+        let data = br#"{"op":"write","ip":"10.0.0.1","values":{"volume":19},"volumeFrom":"16"}"#;
+        assert!(command(data.as_slice()).is_err());
     }
 
     #[test]

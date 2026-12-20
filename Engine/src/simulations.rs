@@ -141,11 +141,166 @@ async fn write_in_order_with_fresh_hash_and_readback() {
     });
     let values = json!({"treble":1,"bass":-2,"eq":"Music"});
     let data = bar
-        .write(values.as_object().unwrap().clone(), "sample")
+        .write(values.as_object().unwrap().clone(), "sample", None)
         .await
         .unwrap();
     assert_eq!(data["values"]["bass"], -2);
     assert_eq!(step.get(), 7);
+}
+
+// One authenticated key batch at most. The fixture deliberately omits
+// a volume HASHVAL, which does not apply to the remote-key endpoint.
+fn volume_bar(steps: i8, levels: &[u8], reset_bass: bool) -> Transport {
+    let levels = levels.to_vec();
+    let written = Cell::new(false);
+    let reads = Cell::new(0);
+    let input_read = Cell::new(false);
+    Transport::simulated(move |req| {
+        assert_eq!(req.headers()["AUTH"], "sample");
+        let (mut audio, input) = menus();
+        match req.url().path() {
+            "/key_command/" => {
+                assert_ne!(steps, 0);
+                assert!(!written.replace(true), "volume command repeated");
+                assert_eq!(req.method(), "PUT");
+                let code = if steps > 0 { 1 } else { 0 };
+                let key = json!({"CODESET":5,"CODE":code,"ACTION":"KEYPRESS"});
+                let keys = vec![key; usize::from(steps.unsigned_abs())];
+                assert_eq!(body(&req), json!({"KEYLIST":keys}));
+                Ok(json!({}))
+            }
+            p if p.ends_with("/audio") => {
+                assert_eq!(req.method(), "GET");
+                if written.get() {
+                    let index = reads.get();
+                    reads.set(index + 1);
+                    audio["ITEMS"][11]["VALUE"] = json!(levels[index]);
+                    if reset_bass {
+                        audio["ITEMS"][0]["VALUE"] = json!(1);
+                    }
+                }
+                Ok(audio)
+            }
+            p if p.ends_with("/input") => {
+                assert_eq!(written.get(), steps != 0);
+                assert_eq!(req.method(), "GET");
+                assert!(
+                    reset_bass || !input_read.replace(true),
+                    "unnecessary input poll"
+                );
+                Ok(input)
+            }
+            _ => panic!("unexpected request"),
+        }
+    })
+}
+
+async fn set_volume(bar: &Transport, target: i64, from: Option<i64>) -> Result<Value> {
+    let values = json!({"volume":target});
+    bar.write(values.as_object().unwrap().clone(), "sample", from)
+        .await
+}
+
+#[tokio::test(start_paused = true)]
+async fn volume_catches_up_without_a_second_write() {
+    let bar = volume_bar(4, &[16, 17, 19, 20], false);
+    let state = set_volume(&bar, 24, Some(16)).await.unwrap();
+    assert_eq!(state["values"]["volume"], 20);
+    assert_eq!(state["volumeProgress"], true);
+    assert_eq!(state["values"]["current_input"], "Optical");
+}
+
+#[tokio::test(start_paused = true)]
+async fn volume_keys_follow_direction_and_stop_at_target() {
+    for (target, steps, level) in [
+        (16, 0, 16),
+        (17, 1, 17),
+        (20, 4, 20),
+        (14, -2, 14),
+        (12, -4, 12),
+        (0, -4, 12),
+        (31, 4, 20),
+    ] {
+        let bar = volume_bar(steps, &[level], false);
+        let state = set_volume(&bar, target, None).await.unwrap();
+        assert_eq!(state["values"]["volume"], level);
+        if target == i64::from(level) {
+            assert!(state.get("volumeProgress").is_none());
+        } else {
+            assert_eq!(state["volumeProgress"], true);
+        }
+    }
+}
+
+#[tokio::test(start_paused = true)]
+async fn stale_muted_and_invalid_reads_never_send_volume_keys() {
+    for (from, volume, mute, code) in [
+        (15, json!(16), json!("Off"), "staleVolume"),
+        (16, json!(16), json!("On"), "muted"),
+        (16, json!(16), Value::Null, "device"),
+        (16, json!(16), json!("unknown"), "device"),
+        (16, Value::Null, json!("Off"), "device"),
+        (16, json!(32), json!("Off"), "device"),
+    ] {
+        let bar = Transport::simulated(move |req| {
+            assert_eq!(req.method(), "GET");
+            assert!(req.url().path().ends_with("/audio"));
+            Ok(json!({"ITEMS":[{"CNAME":"volume", "VALUE":volume},{"CNAME":"mute","VALUE":mute}]}))
+        });
+        let error = set_volume(&bar, 24, Some(from)).await.unwrap_err();
+        assert_eq!(error.code, code);
+        assert!(!error.partial);
+    }
+}
+
+#[tokio::test(start_paused = true)]
+async fn failed_key_batch_is_not_replayed() {
+    let attempted = Rc::new(Cell::new(false));
+    let sent = attempted.clone();
+    let bar = Transport::simulated(move |req| {
+        assert!(!sent.get(), "unexpected request after an ambiguous failure");
+        if req.method() == "GET" {
+            return Ok(menus().0);
+        }
+        assert_eq!(req.url().path(), "/key_command/");
+        sent.set(true);
+        Err(Error::new("offline", "lost reply"))
+    });
+    let error = set_volume(&bar, 23, Some(16)).await.unwrap_err();
+    assert_eq!(error.code, "offline");
+    assert!(attempted.get() && error.partial);
+}
+
+#[tokio::test(start_paused = true)]
+async fn stuck_volume_returns_the_last_real_level_in_bounded_time() {
+    for levels in [&[16, 16, 17, 17], &[16, 16, 16, 16], &[21, 21, 21, 21]] {
+        let bar = volume_bar(4, levels, false);
+        let start = tokio::time::Instant::now();
+        let state = set_volume(&bar, 24, Some(16)).await.unwrap();
+        assert_eq!(state["values"]["volume"], levels[3]);
+        assert!(state.get("volumeProgress").is_none());
+        assert!(start.elapsed() <= std::time::Duration::from_millis(1500));
+    }
+}
+
+#[tokio::test(start_paused = true)]
+async fn pending_volume_does_not_mask_other_mismatches() {
+    let bar = volume_bar(4, &[16, 17], true);
+    let values = json!({"volume":24,"bass":0});
+    let error = bar
+        .write(values.as_object().unwrap().clone(), "sample", Some(16))
+        .await
+        .unwrap_err();
+    assert!(error.partial);
+    assert!(error.message.contains("bass"));
+}
+
+#[tokio::test(start_paused = true)]
+async fn pending_volume_still_rejects_invalid_readback() {
+    let bar = volume_bar(4, &[16, 32], false);
+    let error = set_volume(&bar, 24, Some(16)).await.unwrap_err();
+    assert!(error.partial);
+    assert!(error.message.contains("Unexpected volume"));
 }
 
 #[tokio::test]
@@ -158,7 +313,7 @@ async fn rejected_changes_are_reported_as_partial() {
     });
     let values = json!({"bass":1});
     let error = bar
-        .write(values.as_object().unwrap().clone(), "sample")
+        .write(values.as_object().unwrap().clone(), "sample", None)
         .await
         .unwrap_err();
     assert_eq!(error.code, "auth");

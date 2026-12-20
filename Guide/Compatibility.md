@@ -2,7 +2,7 @@
 
 # Which soundbars work?
 
-**vizi.OG 1.2 only connects to the SB3851-D0.** It checks the model reported by the soundbar before asking for pairing or sending credentials. Preview offline works without a soundbar.
+**The Mac and iPhone apps only connect to the SB3851-D0.** Each checks the model reported by the soundbar before asking for pairing or sending credentials. Preview offline works without a soundbar.
 
 ## What we know about the SB3851-D0
 
@@ -11,6 +11,8 @@
 | Find the soundbar and read its settings | Tested with a physical SB3851-D0 |
 | Fresh start, offline preview, personal presets and Undo | Tested locally with isolated storage |
 | Pairing, audio changes and moving to new Wi-Fi | Covered by simulated responses. Independent hardware reports welcome. |
+| Master volume | Tested with simulated slow and incomplete responses. The 0–31 scale and four-key groups need verification on a physical SB3851-D0. |
+| iPhone support | iOS 17 and later. Build 2 has passed simulator tests. Source and [Xcode instructions](../iOS/README.md) are available. |
 | Mac support | Apple silicon build tested on macOS 26. The deployment target is macOS 14. Intel is untested. |
 
 ## Models worth investigating
@@ -28,7 +30,7 @@ These leads come from other SmartCast projects. **All models in this table are c
 
 A soundbar can respond to discovery and still use different commands for volume or Wi-Fi setup. A useful first milestone is reading the model and its available controls without changing the sound.
 
-1. **Discover and identify.** [Discovery](../Sources/Discovery.swift) currently filters Bonjour names for SB3851 and port 9000. The [Rust helper](../Engine/src/main.rs) independently checks the exact name, device type and settings root. Keep identity checks in place when adding a model.
+1. **Discover and identify.** [Mac discovery](../Sources/Discovery.swift) filters Bonjour names for SB3851 and port 9000. [iPhone discovery](../iOS/App/Discovery.swift) also considers renamed services. The [Rust helper](../Engine/src/main.rs) independently checks the exact name, device type and settings root. Keep identity checks in place when adding a model.
 2. **Map the controls.** Compare readable settings and allowed values against [the current audio menu](../Engine/src/controls.rs). Both [the Swift snapshot](../Sources/Engine.swift) and the Rust reader expect a complete mix. An absent channel should disappear from the room, controls and presets.
 3. **Verify changes separately.** Check one small, reversible adjustment with an owner and confirm the new value on readback. Some bars [reject direct volume changes above a threshold](https://github.com/home-assistant/core/issues/193490). Never test by turning volume up to its maximum.
 4. **Track setup separately.** Confirm pairing, reconnection and Wi-Fi provisioning independently. Owners should be able to contribute without disturbing a working network or resetting their soundbar.

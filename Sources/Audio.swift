@@ -63,7 +63,7 @@ enum Setting: String, CaseIterable, Codable, Identifiable, Sendable {
     }
     var range: ClosedRange<Int> {
         switch self {
-        case .volume: 0...100
+        case .volume: 0...31
         case .delay: 0...8
         default: -12...12
         }

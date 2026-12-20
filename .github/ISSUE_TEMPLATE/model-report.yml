@@ -27,7 +27,8 @@ body:
       label: Which controller did you try?
       options:
         - I am suggesting a model and haven't tested it
-        - vizi.OG
+        - vizi.OG for Mac
+        - vizi.OG for iPhone
         - Another SmartCast controller
         - More than one controller
     validations:
